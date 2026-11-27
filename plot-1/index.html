@@ -39,6 +39,11 @@ button.on{background:var(--pen);border-color:var(--pen);color:#fff}
 #knob{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:#fffc}
 .hidden{display:none!important}
 @media(max-width:820px){#title{max-width:calc(100vw - 190px)}#room{font-size:21px}button{min-height:36px;padding:0 9px;font-size:13px}}
+@media(max-width:600px){#title{top:10px;left:10px;bottom:auto;max-width:calc(56vw - 24px);padding:8px 12px}#title h1{font-size:12px}#room{font-size:19px}#dim{font-size:15px;min-height:0}
+#map{top:10px;right:10px;width:44vw;padding:6px}#map p{display:none}
+#jumps{left:10px;right:10px;top:auto;bottom:10px;max-width:none;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}#jumps button{flex:none}
+#tools{right:10px;bottom:68px}#stick{left:16px;bottom:80px}
+#help{width:calc(100vw - 28px);max-height:calc(100vh - 40px);overflow:auto;padding:18px}}
 @media (hover:none){#stick{display:block}}
 </style>
 </head>
@@ -229,7 +234,7 @@ document.getElementById('helpBtn').onclick=()=>help.classList.toggle('hidden');
 // ---- loop ----
 const roomEl=document.getElementById('room'),dimEl=document.getElementById('dim');let lastRoom='';
 function roomAt(x,z){const r=ROOMS.find(r=>x>=r[1]&&x<=r[3]&&z>=r[2]&&z<=r[4]);return r?r[0]:'Outside'}
-function resize(){rnd.setSize(innerWidth,innerHeight,false);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
+function resize(){rnd.setSize(innerWidth,innerHeight,false);const a=innerWidth/innerHeight;cam.aspect=a;cam.fov=a<1?Math.min(105,2*Math.atan(Math.tan(37*Math.PI/180)/a)*180/Math.PI):70;cam.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 let t0=performance.now();
 function frame(t){const dt=Math.min(.05,(t-t0)/1000);t0=t;
